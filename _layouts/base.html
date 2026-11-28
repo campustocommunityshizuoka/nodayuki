@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.layout == "post" %}{% assign page_title = page.title | append: " | 開発日誌 | Yuki Noda" %}{% elsif page.title %}{% assign page_title = page.title | append: " | Yuki Noda" %}{% else %}{% assign page_title = site.title %}{% endif %}
+{%- assign page_desc = page.summary | default: page.description | default: site.description | strip_html | strip_newlines | truncate: 120 %}
+<title>{{ page_title | escape }}</title>
+<meta name="description" content="{{ page_desc | escape }}">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.youtube-nocookie.com; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page_desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="{% if page.cover %}{{ page.cover | absolute_url }}{% else %}{{ '/photo-formal.jpg' | absolute_url }}{% endif %}">
+<meta name="twitter:card" content="{% if page.cover %}summary_large_image{% else %}summary{% endif %}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" title="開発日誌" href="{{ '/diary/feed.xml' | relative_url }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d1d1f'/%3E%3Ctext x='50' y='68' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='700' font-size='54' text-anchor='middle' fill='%23fff'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ '/assets/diary.css' | relative_url }}">
+</head>
+<body>
+
+<nav class="nav" aria-label="メイン">
+  <div class="wrap">
+    <a class="nav-name" href="{{ '/' | relative_url }}">Yuki Noda</a>
+    <ul>
+      <li><a href="{{ '/#projects' | relative_url }}">取り組み</a></li>
+      <li><a href="{{ '/diary/' | relative_url }}"{% if page.url contains '/diary/' %} aria-current="page"{% endif %}>開発日誌</a></li>
+      <li><a href="{{ '/#contact' | relative_url }}">連絡先</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+{{ content }}
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© {{ site.time | date: "%Y" }} Yuki Noda</span>
+    <span>Shizuoka, Japan</span>
+  </div>
+</footer>
+
+</body>
+</html>

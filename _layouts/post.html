@@ -1,0 +1,40 @@
+---
+layout: base
+---
+<article class="post">
+  <header class="post-head">
+    <div class="wrap narrow">
+      <p class="crumb"><a href="{{ '/diary/' | relative_url }}">開発日誌</a></p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%-m月%-d日" }}</time>
+      </p>
+      {% include tags.html tags=page.tags %}
+    </div>
+  </header>
+
+  <div class="wrap narrow">
+    {%- comment -%} いちばん上に出す動画・写真（どれか1つ。front matter で指定） {%- endcomment -%}
+    {%- if page.youtube -%}
+      {% include youtube.html id=page.youtube caption=page.media_caption %}
+    {%- elsif page.video -%}
+      {% include video.html src=page.video poster=page.cover caption=page.media_caption %}
+    {%- elsif page.cover -%}
+      {% include figure.html src=page.cover alt=page.cover_alt caption=page.media_caption %}
+    {%- endif %}
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <nav class="pager" aria-label="前後の日誌">
+      {%- if page.previous %}
+      <a class="prev" href="{{ page.previous.url | relative_url }}"><span>前の日誌</span>{{ page.previous.title | escape }}</a>
+      {%- else %}<span></span>{% endif %}
+      {%- if page.next %}
+      <a class="next" href="{{ page.next.url | relative_url }}"><span>次の日誌</span>{{ page.next.title | escape }}</a>
+      {%- endif %}
+    </nav>
+    <p class="back"><a class="more" href="{{ '/diary/' | relative_url }}">日誌の一覧へ</a></p>
+  </div>
+</article>

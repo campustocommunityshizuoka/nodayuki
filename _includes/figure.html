@@ -1,0 +1,9 @@
+{%- comment -%}
+説明つきの写真。使い方（本文の中）：
+  {% include figure.html src="/diary/media/2026-11-28/adapter.webp" alt="何が写っているか" caption="説明（なくてもよい）" %}
+説明がいらないときは、ふつうの Markdown  ![何が写っているか](/diary/media/...webp)  でもよい。
+{%- endcomment -%}
+<figure class="media">
+  <img src="{{ include.src | relative_url | escape }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+  {%- if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
+</figure>
