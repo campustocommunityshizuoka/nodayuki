@@ -1,0 +1,38 @@
+# GitHub Pages（Jekyll）の設定。
+# index.html と 404.html には「front matter（--- で囲んだ頭書き）」がないので、
+# これまでどおり、そのままの形で公開されます。
+
+title: 野田 悠生 | Yuki Noda
+description: 水中ドローン自律走行AIの開発日誌。シミュレーションと装置づくりの記録。
+url: https://noda.omusubi-machi.com
+lang: ja
+timezone: Asia/Tokyo
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+# 日誌（_posts）の URL： /diary/2026/11/28/first-log/
+permalink: /diary/:year/:month/:day/:title/
+
+# 未来の日付の投稿は、その日が来るまで公開しない
+future: false
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: diary/feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# 公開しないファイル
+exclude:
+  - HOW-TO-POST.md
+  - README.md

@@ -1,0 +1,58 @@
+---
+layout: base
+title: 水中ドローン自律走行AI 開発日誌
+summary: 養殖生簀で使う水中ドローンの自律走行AI。シミュレーションと装置づくりの様子を、日付ごとに記録しています。
+---
+<header class="diary-hero">
+  <div class="wrap">
+    <p class="eyebrow">Development Log</p>
+    <h1><span class="nb">水中ドローン</span><span class="nb">自律走行AI</span><br><span class="grad">開発日誌</span></h1>
+    <p class="lead"><span class="nb">シミュレーションと装置づくりの様子を、</span><span class="nb">新しい順に記録しています。</span></p>
+  </div>
+</header>
+
+<section class="alt diary-list-section">
+  <div class="wrap">
+    {%- assign all_tags = "" | split: "" -%}
+    {%- for p in site.posts -%}{%- assign all_tags = all_tags | concat: p.tags -%}{%- endfor -%}
+    {%- assign all_tags = all_tags | uniq | sort -%}
+
+    {%- if all_tags.size > 0 %}
+    <div class="filter" role="group" aria-label="タグでしぼりこむ">
+      <a class="chip" href="{{ '/diary/' | relative_url }}" data-tag="">すべて</a>
+      {%- for t in all_tags %}
+      <a class="chip" href="{{ '/diary/' | relative_url }}?tag={{ t | url_encode }}" data-tag="{{ t | escape }}">{{ t | escape }}</a>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    {%- if site.posts.size > 0 %}
+    <ol class="entries" id="entries">
+      {%- for p in site.posts %}
+      <li class="entry" data-tags="{{ p.tags | join: '|' | escape }}">
+        <a class="entry-link" href="{{ p.url | relative_url }}">
+          {%- if p.cover %}
+          <img class="thumb" src="{{ p.cover | relative_url | escape }}" alt="" loading="lazy" decoding="async">
+          {%- elsif p.youtube %}
+          <img class="thumb" src="https://i.ytimg.com/vi/{{ p.youtube | strip | url_encode }}/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          {%- endif %}
+          <div class="entry-text">
+            <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y年%-m月%-d日" }}</time>
+            <h2>{{ p.title | escape }}</h2>
+            {%- if p.summary %}<p>{{ p.summary | escape }}</p>{% endif %}
+          </div>
+        </a>
+        {% include tags.html tags=p.tags %}
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="empty" id="no-match" hidden>このタグの日誌はまだありません。</p>
+    {%- else %}
+    <p class="empty">最初の日誌を準備中です。</p>
+    {%- endif %}
+
+    <p class="feed"><a href="{{ '/diary/feed.xml' | relative_url }}">RSS で更新を受け取る</a></p>
+  </div>
+</section>
+
+<script src="{{ '/assets/diary.js' | relative_url }}" defer></script>

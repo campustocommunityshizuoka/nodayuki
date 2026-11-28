@@ -1,0 +1,14 @@
+{%- comment -%}
+短い動画（10〜20秒・5MB くらいまで）をサイトに直接置くとき。使い方（本文の中）：
+  {% include video.html src="/diary/media/2026-11-28/sim.mp4" poster="/diary/media/2026-11-28/sim.webp" caption="説明" %}
+音なし・くり返し再生。長い動画は YouTube（youtube.html）にする。
+{%- endcomment -%}
+{%- assign v_src = include.src | strip -%}
+{%- assign v_poster = include.poster | strip -%}
+{%- if v_src != "" -%}
+<figure class="media">
+  <video src="{{ v_src | relative_url | escape }}"{% if v_poster != "" %} poster="{{ v_poster | relative_url | escape }}"{% endif %}
+    muted loop playsinline controls preload="metadata"></video>
+  {%- if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
+</figure>
+{%- endif -%}

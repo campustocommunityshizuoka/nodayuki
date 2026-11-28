@@ -1,0 +1,7 @@
+{%- if include.tags and include.tags.size > 0 -%}
+<ul class="tags">
+  {%- for t in include.tags %}
+  <li><a href="{{ '/diary/' | relative_url }}?tag={{ t | url_encode }}">{{ t | escape }}</a></li>
+  {%- endfor %}
+</ul>
+{%- endif -%}

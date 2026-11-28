@@ -1,0 +1,20 @@
+{%- comment -%}
+YouTube の埋め込み。使い方（本文の中）：
+  {% include youtube.html id="動画ID" caption="説明（なくてもよい）" %}
+動画ID は https://youtu.be/XXXXXXXXXXX の XXXXXXXXXXX の部分。
+クッキーを減らすため youtube-nocookie.com を使い、画面に近づくまで読み込まない（loading=lazy）。
+{%- endcomment -%}
+{%- assign yt_id = include.id | strip | url_encode -%}
+{%- if yt_id != "" -%}
+<figure class="media">
+  <div class="embed">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ yt_id }}?rel=0"
+      title="{{ include.caption | default: "YouTube 動画" | escape }}"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen></iframe>
+  </div>
+  {%- if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
+</figure>
+{%- endif -%}
