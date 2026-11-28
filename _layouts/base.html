@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- if page.title %}{% assign page_title = page.title | append: " | 開発日誌 | Yuki Noda" %}{% else %}{% assign page_title = site.title %}{% endif %}
+{%- if page.layout == "post" %}{% assign page_title = page.title | append: " | 開発日誌 | Yuki Noda" %}{% elsif page.title %}{% assign page_title = page.title | append: " | Yuki Noda" %}{% else %}{% assign page_title = site.title %}{% endif %}
 {%- assign page_desc = page.summary | default: page.description | default: site.description | strip_html | strip_newlines | truncate: 120 %}
 <title>{{ page_title | escape }}</title>
 <meta name="description" content="{{ page_desc | escape }}">
