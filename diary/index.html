@@ -33,8 +33,6 @@ summary: 養殖生簀で使う水中ドローンの自律走行AI。シミュレ
         <a class="entry-link" href="{{ p.url | relative_url }}">
           {%- if p.cover %}
           <img class="thumb" src="{{ p.cover | relative_url | escape }}" alt="" loading="lazy" decoding="async">
-          {%- elsif p.youtube %}
-          <img class="thumb" src="https://i.ytimg.com/vi/{{ p.youtube | strip | url_encode }}/hqdefault.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           {%- endif %}
           <div class="entry-text">
             <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y年%-m月%-d日" }}</time>
