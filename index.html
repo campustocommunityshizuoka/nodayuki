@@ -90,6 +90,15 @@ section{padding:96px 0}
 .card p{color:var(--sub);font-size:15px;margin-top:10px;line-height:1.65}
 .card .more{display:inline-block;margin-top:12px;font-size:15px}
 
+/* advisory */
+.advisor{margin-top:72px;scroll-margin-top:72px}
+.advisor h3.t{font-size:clamp(26px,3.8vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.advisor .flow4{margin-top:32px}
+.terms{margin-top:36px;border-top:1px solid var(--line)}
+.terms div{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.terms dt{font-weight:600}
+.terms dd{color:var(--sub)}
+
 /* AI support */
 .flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;counter-reset:f}
 .flow4 li{border-top:1px solid var(--line);padding-top:18px;counter-increment:f}
@@ -145,6 +154,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .flow4{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:600px){
+  .terms div{grid-template-columns:1fr;gap:4px}
   section{padding:72px 0}
   .hero{padding:52px 0 68px}
   .portrait{width:112px;height:112px}
@@ -181,7 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="lead">Web・アプリ、ハードウェア、AI。<br><span class="nb">現場の課題を、</span><span class="nb">シンプルな仕組みで解決します。</span></p>
     <div class="cta">
       <a class="btn" href="yuki-noda.vcf" download="yuki-noda.vcf">連絡先に追加</a>
-      <a class="more" href="#ai">AI導入の支援</a>
+      <a class="more" href="#advisor">業務効率化の顧問</a>
       <a class="more" href="#contact">お問い合わせ</a>
       <a class="more" href="card/">デジタル名刺</a>
     </div>
@@ -208,6 +218,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <li>FAXの注文</li><li class="ar" aria-hidden="true">→</li><li class="ai">AIが読み取り</li><li class="ar" aria-hidden="true">→</li><li class="ai">どこに何箱</li><li class="ar" aria-hidden="true">→</li><li class="ai">トラックの手配</li>
       </ul>
     </article>
+
+    <div class="advisor" id="advisor">
+      <div class="reveal">
+        <h3 class="t"><span class="nb">AI・業務効率化の</span><span class="nb">顧問</span></h3>
+        <p class="sec-lead">月に一度のミーティングで仕事の悩みを聞き、手間を減らす方法を形にしてご提案します。</p>
+      </div>
+      <ol class="flow4 reveal">
+        <li><h3>聞く</h3><p>時間がかかっている作業や、困っていることを伺います。</p></li>
+        <li><h3>見つける</h3><p>どこを、どうすれば減らせそうかを整理します。</p></li>
+        <li><h3>提案する</h3><p>やり方の見直し、既製の道具、新しい仕組みから、合うものを選びます。</p></li>
+        <li><h3>形にする</h3><p>必要なら仕組みを作り、次の月に使い心地を確かめます。</p></li>
+      </ol>
+      <dl class="terms reveal">
+        <div><dt>料金</dt><dd>月3万円から</dd></div>
+        <div><dt>内容</dt><dd>月1回のミーティングと、改善のご提案</dd></div>
+        <div><dt>仕組みを作るとき</dt><dd>開発費と月々の利用料を、作る前にお見積もりします</dd></div>
+        <div><dt>終わり方</dt><dd>減らせる手間がなくなったら、顧問は終了です。作った仕組みは、利用料だけで使い続けられます</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
