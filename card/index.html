@@ -3,104 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>野田 悠生 | デジタル名刺</title>
-<meta name="description" content="野田 悠生（Yuki Noda）のデジタル名刺。合同会社Omusubi 代表社員、しずおかコネクト 代表。Web・アプリ、ハードウェア、AI。">
-<meta name="theme-color" content="#000000">
+<meta name="description" content="野田 悠生（Yuki Noda）のデジタル名刺。合同会社Omusubi 代表社員、しずおかコネクト 代表。会社のDX・AX・IoTを、システムからハードウェアまで一貫して手がけます。">
+<meta name="theme-color" content="#14513d">
 <meta property="og:title" content="野田 悠生 | デジタル名刺">
-<meta property="og:description" content="合同会社Omusubi 代表社員。Web・アプリ、ハードウェア、AIで現場の課題を解決します。">
+<meta property="og:description" content="合同会社Omusubi 代表社員。会社のDX・AX・IoTを、システムからハードウェアまで一貫して手がけます。">
 <meta property="og:url" content="https://noda.omusubi-machi.com/card/">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://noda.omusubi-machi.com/photo-formal.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://noda.omusubi-machi.com/card/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d1d1f'/%3E%3Ctext x='50' y='68' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='700' font-size='54' text-anchor='middle' fill='%23fff'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2314513d'/%3E%3Ctext x='50' y='68' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='700' font-size='54' text-anchor='middle' fill='%23fff'%3EY%3C/text%3E%3C/svg%3E">
 <style>
+/* トップページと同じ考え方: 工場の床の緑と、そこに引いた白い線。 */
 :root{
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro JP","SF Pro Text","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
-  --blue:#0071e3;--sky:#2997ff;--violet:#a259ff;--pink:#ff6b9a;
-  --ink:#f5f5f7;--sub:#a1a1a6;--mute:#86868b;--line:rgba(255,255,255,.09);
+  --floor:#14513d;--floor-deep:#0e4030;--on-floor:#fff;--on-floor-2:#c9ddd4;--line-floor:#5f8a7a;--ink:#14231d;
+  --font:"BIZ UDPGothic","BIZ UDPゴシック","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
+  --r:6px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
-  font-family:var(--font);color:var(--ink);background:#000;line-height:1.6;
-  -webkit-font-smoothing:antialiased;font-feature-settings:"palt";
+  font-family:var(--font);color:var(--on-floor);background:var(--floor);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
   min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
   padding:max(28px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
-  position:relative;overflow-x:hidden;
-}
-body::before{
-  content:"";position:fixed;left:50%;top:34%;width:900px;height:640px;transform:translate(-50%,-50%);
-  background:radial-gradient(closest-side,rgba(41,151,255,.30),rgba(162,89,255,.17) 55%,transparent 100%);
-  pointer-events:none;z-index:0;
 }
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.card{
-  position:relative;z-index:1;width:100%;max-width:400px;
-  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
-  border:1px solid var(--line);border-radius:34px;padding:40px 26px 26px;
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
-  animation:in .9s cubic-bezier(.2,.7,.2,1) both;
-}
-@keyframes in{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
-.top{text-align:center}
-.portrait{
-  width:116px;height:116px;border-radius:50%;margin:0 auto 22px;object-fit:cover;padding:3px;
-  background:linear-gradient(135deg,var(--sky),var(--violet) 55%,var(--pink));
-}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-h1{font-size:40px;line-height:1.1;font-weight:700;letter-spacing:.02em;margin-top:6px}
-.role{font-size:15px;font-weight:600;margin-top:12px}
-.role .grad{background:linear-gradient(90deg,var(--sky),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.7}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:18px;list-style:none}
-.chips li{font-size:12px;color:#d2d2d7;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:980px;padding:5px 11px;line-height:1.4}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+:focus-visible{outline:2px solid var(--on-floor);outline-offset:3px}
+.card{width:100%;max-width:400px;border:1px solid var(--line-floor);border-radius:var(--r);padding:40px 24px 24px}
+.top{border-bottom:1px solid var(--line-floor);padding-bottom:28px}
+.portrait{width:96px;height:96px;border-radius:50%;object-fit:cover;border:1px solid var(--on-floor);padding:3px;margin-bottom:24px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-floor-2)}
+h1{font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.role{font-size:15px;font-weight:700;margin-top:14px}
+.lead{font-size:15px;color:var(--on-floor-2);margin-top:12px}
+.lead b{display:block;color:var(--on-floor);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;list-style:none}
+.chips li{font-size:13px;color:var(--on-floor-2)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
 .btn{
-  display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:16px;
-  font-size:15px;font-weight:600;transition:transform .2s,background .2s;cursor:pointer;border:0;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:var(--r);
+  font-size:15px;font-weight:700;transition:background-color .15s,transform .1s;cursor:pointer;border:0;font-family:inherit;
 }
-.btn:active{transform:scale(.97)}
+.btn:active{transform:translateY(1px)}
 .btn svg{width:18px;height:18px;flex:none}
-.btn.primary{background:var(--blue);color:#fff;grid-column:1/-1}
-.btn.primary:hover{background:#0077ed}
-.btn.ghost{background:rgba(255,255,255,.08);color:var(--ink)}
-.btn.ghost:hover{background:rgba(255,255,255,.13)}
-.links{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
-.links li{border-bottom:1px solid var(--line)}
-.links a{display:flex;align-items:center;gap:14px;padding:14px 4px;transition:opacity .2s}
-.links a:hover{opacity:.75}
-.ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.07)}
-.ico svg{width:18px;height:18px}
+.btn.primary{background:var(--on-floor);color:var(--floor);grid-column:1/-1}
+.btn.primary:hover{background:var(--on-floor-2)}
+.btn.ghost{background:none;color:var(--on-floor);border:1px solid var(--line-floor)}
+.btn.ghost:hover{background:var(--floor-deep)}
+.links{list-style:none;margin-top:24px;border-top:1px solid var(--line-floor)}
+.links li{border-bottom:1px solid var(--line-floor)}
+.links a{display:flex;align-items:center;gap:14px;padding:14px 0;transition:background-color .15s}
+.links a:hover{background:var(--floor-deep)}
+.ico{width:28px;height:28px;display:grid;place-items:center;flex:none}
+.ico svg{width:20px;height:20px;stroke:var(--on-floor)}
 .links .t{flex:1;min-width:0}
-.links b{display:block;font-size:15px;font-weight:600}
-.links small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chev{color:var(--mute);font-size:18px}
-details.qr{margin-top:18px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line);overflow:hidden}
-details.qr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font-size:15px;font-weight:600}
+.links b{display:block;font-size:15px;font-weight:700}
+.links small{display:block;font-size:13px;color:var(--on-floor-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{color:var(--on-floor-2);font-size:18px}
+details.qr{margin-top:16px;border-radius:var(--r);border:1px solid var(--line-floor);overflow:hidden}
+details.qr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font-size:15px;font-weight:700}
+details.qr summary:hover{background:var(--floor-deep)}
 details.qr summary::-webkit-details-marker{display:none}
 details.qr summary svg{width:18px;height:18px}
 details.qr[open] summary .lbl::after{content:"を閉じる"}
 .qrbox{padding:4px 22px 22px;text-align:center}
-.qrbox .plate{background:#fff;border-radius:18px;padding:18px;width:min(240px,100%);margin:0 auto}
+.qrbox .plate{background:#fff;border-radius:var(--r);padding:18px;width:min(240px,100%);margin:0 auto}
 .qrbox .plate svg{width:100%;height:auto;display:block}
-.qrbox p{font-size:12px;color:var(--mute);margin-top:12px}
+.qrbox p{font-size:13px;color:var(--on-floor-2);margin-top:12px}
 .share{margin-top:10px;width:100%}
 .share[hidden]{display:none}
-.foot{text-align:center;font-size:12px;color:var(--mute);margin-top:22px}
-.foot a{color:var(--sky)}
+.foot{font-size:13px;color:var(--on-floor-2);margin-top:20px}
+.foot a{color:var(--on-floor);text-decoration:underline;text-underline-offset:4px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;
-  background:rgba(40,40,42,.96);color:#fff;font-size:13px;padding:10px 16px;border-radius:980px;transition:.3s;z-index:5;pointer-events:none}
+  background:var(--on-floor);color:var(--ink);font-size:13px;padding:10px 16px;border-radius:var(--r);transition:.3s;z-index:5;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media (prefers-reduced-motion:reduce){.card{animation:none}.btn,.links a{transition:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
-  body{background:#fff;color:#000}body::before{display:none}
-  .card{box-shadow:none;border-color:#ccc;background:#fff;color:#000;backdrop-filter:none}
-  .lead,.links small,.eyebrow,.foot{color:#444}.chips li{color:#333;border-color:#ccc}
+  body{background:#fff;color:#000}
+  .card,.top,.links,.links li,details.qr{border-color:#ccc}
+  .lead,.lead b,.links small,.eyebrow,.foot,.foot a,.chips li{color:#333}
+  .ico svg{stroke:#000}
   .actions,.share{display:none}
 }
 </style>
@@ -111,8 +101,8 @@ details.qr[open] summary .lbl::after{content:"を閉じる"}
     <img class="portrait" src="../portrait.webp" alt="野田 悠生の写真" width="116" height="116">
     <p class="eyebrow">Yuki Noda</p>
     <h1>野田 悠生</h1>
-    <p class="role"><span class="grad">合同会社Omusubi</span> 代表社員</p>
-    <p class="lead">Web・アプリ、ハードウェア、AI。<br>現場の課題を、シンプルな仕組みで解決します。</p>
+    <p class="role">合同会社Omusubi 代表社員</p>
+    <p class="lead"><b>システムからハードまで、一貫して。</b>会社のDX・AX・IoTを、現場に合わせて形にします。相談は無料です。</p>
     <ul class="chips" aria-label="所属">
       <li>しずおかコネクト 代表</li>
       <li>Grow Up Academy 理事</li>
@@ -136,17 +126,14 @@ details.qr[open] summary .lbl::after{content:"を閉じる"}
 
   <ul class="links" aria-label="取り組み">
     <li><a href="../#advisor">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2997ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12h5"/></svg></span>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12h5"/></svg></span>
       <span class="t"><b>AI・業務効率化の顧問</b><small>月1回の相談で、仕事の手間を減らす</small></span><span class="chev" aria-hidden="true">›</span></a></li>
     <li><a href="https://omusubi-machi.com/" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#2997ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 17a2 2 0 0 0 1.7 3h12.6A2 2 0 0 0 20 17Z"/><path d="M9 20v-4h6v4"/></svg></span>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 17a2 2 0 0 0 1.7 3h12.6A2 2 0 0 0 20 17Z"/><path d="M9 20v-4h6v4"/></svg></span>
       <span class="t"><b>おむすび</b><small>浜松のお店と地域の人をつなぐサービス</small></span><span class="chev" aria-hidden="true">›</span></a></li>
     <li><a href="https://growupstudiojp.com/" rel="noopener">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#a259ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
       <span class="t"><b>Grow Up Studio</b><small>動画編集チーム（システム担当）</small></span><span class="chev" aria-hidden="true">›</span></a></li>
-    <li><a href="../diary/">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4Z"/><path d="M8 9h8M8 13h6"/></svg></span>
-      <span class="t"><b>開発日誌</b><small>AI水中ドローンなど、つくっているもの</small></span><span class="chev" aria-hidden="true">›</span></a></li>
   </ul>
 
   <details class="qr">
