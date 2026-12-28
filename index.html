@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>野田 悠生 | Yuki Noda</title>
-<meta name="description" content="野田 悠生（Yuki Noda）。合同会社Omusubi 代表社員、しずおかコネクト 代表。会社のDX・AX・IoTを、システム、AI、センサー、ハードウェアまで一貫して手がけます。現場の作業に合わせて、作るところから導入・運用まで支援しています。">
+<meta name="description" content="野田 悠生（Yuki Noda）。合同会社Omusubi 代表社員、しずおかコネクト 代表。会社のDX・AX・IoTを、システム、AI、センサー、ハードウェアまで一貫して開発。現場の作業に合わせた設計から、導入・運用まで。">
 <meta name="theme-color" content="#14513d">
 <meta property="og:title" content="野田 悠生 | Yuki Noda">
-<meta property="og:description" content="会社のDX・AX・IoTを、システムからハードウェアまで一貫して手がけます。">
+<meta property="og:description" content="会社のDX・AX・IoTを、システムからハードウェアまで一貫して開発。">
 <meta property="og:url" content="https://noda.omusubi-machi.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
@@ -54,7 +54,7 @@ section{padding:104px 0}
 .nav{position:sticky;top:0;z-index:10;background:var(--floor);color:var(--on-floor);border-bottom:1px solid var(--line-floor)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:56px}
 .nav a{text-decoration:none;white-space:nowrap}
-.nav-name{font-weight:700}
+.nav-name{font-size:.78rem;font-weight:700;letter-spacing:.22em}
 .nav ul{display:flex;gap:28px;font-size:14px}
 .nav li a{display:block;padding:16px 0;border:solid transparent;border-width:2px 0}
 .nav li a:hover{border-bottom-color:var(--on-floor)}
@@ -158,9 +158,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav class="nav" aria-label="メイン">
   <div class="wrap">
-    <a class="nav-name" href="#top">野田 悠生</a>
+    <a class="nav-name" href="#top" aria-label="野田 悠生 トップへ">YUKI NODA</a>
     <ul>
-      <li><a href="#projects">取り組み</a></li>
+      <li><a href="#skills">できること</a></li>
       <li><a href="#works">実績</a></li>
       <li><a href="card/">名刺</a></li>
       <li><a href="#contact">連絡先</a></li>
@@ -174,10 +174,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <canvas id="line" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1><span>システムから</span><span>ハードまで、</span><span>一貫して。</span></h1>
-    <p class="hero-text"><span class="nb">会社のDX・AX・IoTを、</span><span class="nb">現場に合わせて形にします。</span><span class="nb">相談は無料です。</span></p>
+    <p class="hero-text"><span class="nb">会社のDX・AX・IoTを、</span><span class="nb">現場に合わせて形に。</span><span class="nb">相談無料。</span></p>
     <div class="actions">
-      <a class="btn" href="#ask">できるか聞いてみる</a>
-      <a href="#contact">無料で相談する</a>
+      <a class="btn" href="#ask">対応可否の自動回答</a>
+      <a href="#contact">無料相談</a>
     </div>
   </div>
 </header>
@@ -185,12 +185,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="floor chat-sec">
   <div class="wrap two">
     <div>
-      <h2 id="ask-title">これ、できる？</h2>
-      <p class="free">困っている作業を書くと、できるかどうかを自動でお答えします。</p>
+      <h2 id="ask-title">対応可否の自動回答</h2>
+      <p class="free">困っている作業を入力。対応の可否と進め方を、その場で回答。</p>
     </div>
     <div class="ask" id="ask">
       <div class="log" id="log" role="log" aria-labelledby="ask-title" tabindex="0">
-        <div class="a"><p>こんにちは。困っている作業を、ふだんの言葉で書いてください。下の例を押すこともできます。</p></div>
+        <div class="a"><p>困っている作業を、ふだんの言葉で入力。下の例からの選択も可能。</p></div>
       </div>
       <ul class="picks" id="picks">
         <li><button type="button">FAXの注文を手で入力している</button></li>
@@ -201,21 +201,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </ul>
       <form id="ask-form">
         <label for="q">困っていること</label>
-        <div><input id="q" name="q" type="text" maxlength="200" autocomplete="off" placeholder="例：日報の集計に毎月2日かかる" required><button type="submit">聞く</button></div>
+        <div><input id="q" name="q" type="text" maxlength="200" autocomplete="off" placeholder="例：日報の集計に毎月2日かかる" required><button type="submit">送信</button></div>
       </form>
-      <noscript><p class="nos">自動の回答は使えない設定になっています。下のメールからご相談ください。</p></noscript>
+      <noscript><p class="nos">自動回答は、この設定では利用不可。ご相談は下のメールから。</p></noscript>
     </div>
   </div>
 </section>
 
 <section id="skills">
   <div class="wrap">
-    <h2><span class="nb">必要なものを、</span><span class="nb">まとめて作ります。</span></h2>
-    <p class="lead">DXは、紙や手作業をデジタルに変えること。AXは、AIで仕事の進め方を変えること。IoTは、センサーで機械や現場の様子をデータにすること。1つの作業から始めて、会社全体へ広げます。</p>
+    <h2><span class="nb">システム・AI・ハードの</span><span class="nb">一貫開発</span></h2>
+    <p class="lead">DXは、紙や手作業のデジタル化。AXは、AIによる仕事の進め方の見直し。IoTは、センサーによる機械や現場のデータ化。1つの作業から、会社全体へ。</p>
     <ul class="lane">
-      <li><h3>システム</h3><p>記録、受注、在庫、集計を、会社のやり方に合わせて。</p></li>
-      <li><h3>AI</h3><p>手書きを読む、仕分ける、下書きを作る。</p></li>
-      <li><h3>ハード</h3><p>センサーを付けるIoTから、装置や部品の設計・試作まで。システムとつなぐ。</p></li>
+      <li><h3>システム</h3><p>記録、受注、在庫、集計。会社のやり方に合わせた設計。</p></li>
+      <li><h3>AI</h3><p>手書きの読み取り、仕分け、下書きの作成。</p></li>
+      <li><h3>ハード</h3><p>センサーを付けるIoTから、装置や部品の設計・試作まで。システムとの連携。</p></li>
     </ul>
   </div>
 </section>
@@ -226,35 +226,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <h2><span class="nb">AI・業務効率化の</span><span class="nb">顧問</span></h2>
     </div>
     <div class="plain">
-      <p>月1回のミーティングで仕事の悩みを聞き、手間を減らす方法をご提案します。</p>
-      <p>仕組みを作るときの開発費と利用料は、作る前にお見積もりします。</p>
-      <p>減らせる手間がなくなったら、顧問は終了です。作った仕組みは、利用料だけで使い続けられます。</p>
+      <p>月1回のミーティングで仕事の悩みを伺い、手間を減らす方法を提案。</p>
+      <p>仕組みを作るときの開発費と利用料は、作る前にお見積もり。</p>
+      <p>減らせる手間がなくなれば、顧問は終了。作った仕組みは、利用料だけで継続利用。</p>
     </div>
   </div>
 </section>
 
-<section id="projects">
+<section id="works">
   <div class="wrap two">
-    <h2><span class="nb">いま取り組んで</span><span class="nb">いること</span></h2>
-    <ul class="list">
-      <li><b><a href="https://omusubi-machi.com/" target="_blank" rel="noopener">合同会社Omusubi</a></b><span>浜松のお店と地域の人をつなぐサービス「おむすび」を開発・運営。</span></li>
-      <li><b>FAX注文の読み取りと配送手配の自動化</b><span>水産卸の会社と開発を進めています。</span></li>
-      <li><b>AIによる水中ドローンの自律走行</b><span>養殖生簀で使うAIモデルの設計と、死魚回収アダプターの製作。熊本・天草の養殖事業者と協力しています。</span></li>
-      <li><b>システム開発</b><span>業務システム、Webサービス、アプリ、LINE公式アカウントの構築と保守運用。全国の学生と企業をつなぐポータルも開発中です。</span></li>
-      <li><b><a href="https://growupstudiojp.com/" target="_blank" rel="noopener">Grow Up Studio</a></b><span>3人で立ち上げた動画編集チーム。企業の動画編集とSNSの運用を担当。</span></li>
-    </ul>
-  </div>
-</section>
-
-<section id="works" class="soft">
-  <div class="wrap two">
-    <h2>これまでの実績</h2>
+    <h2>実績</h2>
     <ul class="list">
       <li><b>プロジェクト運営システム</b><span>企業向けのプロジェクト運営システム。社員・社長が使う業務システムを開発し、本番稼働まで担当。</span></li>
-      <li><b>AIアバター × 日本語教育動画</b><span>海外の日本語学習者向けに、AIアバターを使った教育動画を企画・制作。</span></li>
+      <li><b><a href="https://omusubi-machi.com/" target="_blank" rel="noopener">お店と人をつなぐ「おむすび」</a></b><span>お店のページ、予約、来店スタンプ、事業者どうしの受発注までを開発・運営。</span></li>
+      <li><b>FAX注文の読み取りと配送手配の自動化</b><span>水産卸の会社と開発中。</span></li>
       <li><b>決済 → 動画配信システム</b><span>教育動画のために、決済から動画配信までを一つの仕組みで実装。</span></li>
       <li><b>就活サイト制作</b><span>学生向けの就職活動支援サイトを設計・実装。スマホでの見やすさを重視。</span></li>
-      <li><b>ハードウェア設計・開発</b><span>機械工学の知見を活かし、設計から試作・実装まで一貫して担当。</span></li>
+      <li><b>LINE公式アカウントの構築</b><span>メニュー、自動応答、Webサービスとの連携。公開後の保守運用まで担当。</span></li>
+      <li><b>ハードウェア設計・開発</b><span>設計から試作・実装まで一貫して担当。</span></li>
     </ul>
   </div>
 </section>
@@ -263,8 +252,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <img src="photo-formal.jpg" width="800" height="1200" alt="野田 悠生" loading="lazy" decoding="async">
     <div class="say-hi">
-      <h2>相談は無料です。</h2>
-      <p class="free">困りごとが1つあれば十分です。できるかどうかと、進め方をお答えします。作業を見に伺うのも無料です。費用がかかるのは、お見積もりに納得いただいて、作り始めてからです。</p>
+      <h2>相談無料</h2>
+      <p class="free">困りごと1つからの相談。対応の可否と進め方を回答。現場の見学も無料。費用の発生は、お見積もりへの納得後、作り始めてから。</p>
       <a class="mail" href="mailto:office.noda.yuki@gmail.com">office.noda.yuki@gmail.com</a>
       <div class="actions">
         <a class="btn" href="mailto:office.noda.yuki@gmail.com">メールを送る</a>
@@ -310,7 +299,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     [/古いシステム|今のシステム|既存|連携|つなぎ|つなが|基幹|乗り換え|入れ替え/,'調べてから、お答えします。','長く使っているシステムは、簡単には入れ替えられないものです。今のシステムがデータを出し入れできるかで、できることが決まります。入れ替えずに、足りない所だけを足す方法から考えます。',0,'システムの名前と、困っている場面を教えてください。'],
     [/人手|人が足り|採用|求人|応募|忙し|残業/,YES,'人が足りないなかで仕事を回すのは、大変なことです。採用の前に、今の作業を減らせないかを一緒に見ます。求人や応募者の入力を減らす仕組みも作れます。',0,'いちばん人手を取られている作業を1つ教えてください。そこから考えます。'],
     [/引き継|属人|ベテラン|マニュアル|その人しか|教える|新人/,YES,'その人が休むと止まる、という状態は、会社にとって心配な所です。手順を伺って記録に残し、画面の案内やAIの下書きで、ほかの人もできる形にします。',0,'どの作業が、何人にしかできないかを教えてください。'],
-    [/動画|sns|インスタ|youtube|編集/i,YES,'動画編集とSNSの運用は、動画編集チームのGrow Up Studioでお受けします。撮影した素材があれば、編集から投稿まで任せてもらえます。',0,'作りたい動画の種類と、月の本数を教えてください。'],
     [/費用|いくら|料金|値段|金額|予算|高い|安い/,'相談は無料です。','費用は、いちばん気になる所だと思います。金額は、作業を見てから、作る前にお見積もりします。見積もりを見てやめても、費用はかかりません。',1,'ご予算が決まっていれば、その中でできる形を考えます。1つの作業から小さく始められます。'],
     [/期間|どのくらいで|どれくらいで|いつまで|何か月|何ヶ月|納期|急ぎ/,'作る範囲で変わります。','1つの作業だけに絞ると、早く使い始められます。大きな仕組みは、使える部分から順に出していきます。',1,'いつまでに必要かをメールに書いてください。間に合う範囲を先にお答えします。'],
     [/補助金|助成金/,'会社と時期によって変わります。','補助金が使えると、始めやすくなります。使える制度があるかを、相談のときに一緒に確かめます。',1,'会社の所在地と業種を教えてもらえると、調べやすくなります。'],
@@ -335,7 +323,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     box.appendChild(el('b',a?a[1]:'すみません、ここでは答えを用意できていません。'));
     box.appendChild(el('p',a?a[2]:'書いていただいた内容は、野田が直接読んでお答えします。下から、そのままメールで送ってください。'));
     if(a)box.appendChild(el('p',a[4]));
-    var m=el('a','この内容を無料で相談する');
+    var m=el('a','この内容で無料相談');
     m.href='mailto:'+MAIL+'?subject='+encodeURIComponent('無料相談')+'&body='+encodeURIComponent('困っていること：\n'+t+'\n\n会社名：\nお名前：\n');
     box.appendChild(m);
     log.appendChild(u);log.appendChild(box);
